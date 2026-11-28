@@ -1,0 +1,66 @@
+{
+  "id": "random",
+  "name": "ランダム売買（対照群）",
+  "kind": "random",
+  "cash": 500000,
+  "positions": {},
+  "pending": [
+    {
+      "code": "7735",
+      "side": "buy",
+      "shares": 12,
+      "reason": "ランダムに選択",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    },
+    {
+      "code": "3861",
+      "side": "buy",
+      "shares": 116,
+      "reason": "ランダムに選択",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    },
+    {
+      "code": "2503",
+      "side": "buy",
+      "shares": 31,
+      "reason": "ランダムに選択",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    },
+    {
+      "code": "3382",
+      "side": "buy",
+      "shares": 44,
+      "reason": "ランダムに選択",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    },
+    {
+      "code": "4021",
+      "side": "buy",
+      "shares": 14,
+      "reason": "ランダムに選択",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    }
+  ],
+  "tax": {},
+  "last_prices": {
+    "7735": 7687.0,
+    "3861": 840.2999877929688,
+    "2503": 3120.0,
+    "3382": 2193.0,
+    "4021": 6562.0
+  },
+  "started": "2026-11-27",
+  "last_date": "2026-11-27",
+  "last_decision_week": "2026-W48",
+  "ingested": []
+}

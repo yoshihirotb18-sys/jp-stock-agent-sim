@@ -1,0 +1,14 @@
+{
+  "id": "value",
+  "name": "バリュー型",
+  "kind": "agent",
+  "cash": 500000,
+  "positions": {},
+  "pending": [],
+  "tax": {},
+  "last_prices": {},
+  "started": "2026-11-27",
+  "last_date": "2026-11-27",
+  "last_decision_week": null,
+  "ingested": []
+}

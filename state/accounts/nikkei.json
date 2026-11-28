@@ -1,0 +1,26 @@
+{
+  "id": "nikkei",
+  "name": "日経225連動ETF（1321）を保有",
+  "kind": "benchmark",
+  "cash": 500000,
+  "positions": {},
+  "pending": [
+    {
+      "code": "1321",
+      "side": "buy",
+      "shares": 801,
+      "reason": "ベンチマーク：買って持ち続ける",
+      "placed": "2026-11-27",
+      "stop_loss": null,
+      "take_profit": null
+    }
+  ],
+  "tax": {},
+  "last_prices": {
+    "1321": 611.2999877929688
+  },
+  "started": "2026-11-27",
+  "last_date": "2026-11-27",
+  "last_decision_week": "2026-W48",
+  "ingested": []
+}

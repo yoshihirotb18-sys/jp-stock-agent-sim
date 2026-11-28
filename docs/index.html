@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本株AIエージェント対決</title>
+<style>
+:root { --bg:#f8f9fa; --card:#fff; --fg:#212529; --muted:#6c757d; --line:#dee2e6; --pos:#c92a2a; --neg:#1864ab; --accent:#0b7285; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141517; --card:#1f2124; --fg:#e9ecef; --muted:#9aa0a6; --line:#373a40; --pos:#ff8787; --neg:#74c0fc; --accent:#3bc9db; } }
+:root[data-theme="dark"] { --bg:#141517; --card:#1f2124; --fg:#e9ecef; --muted:#9aa0a6; --line:#373a40; --pos:#ff8787; --neg:#74c0fc; --accent:#3bc9db; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:16px; }
+h1 { font-size:1.4rem; margin:.2em 0; } h2 { font-size:1.1rem; margin:1.6em 0 .6em; } h3 { margin:0 0 .3em; font-size:1.05rem; } h4 { margin:1.2em 0 .4em; font-size:.95rem; }
+a { color:var(--accent); }
+.muted { color:var(--muted); font-size:.88rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
+.scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; }
+td.rank { font-weight:700; }
+td.reason { white-space:normal; min-width:240px; }
+.pos { color:var(--pos); } .neg { color:var(--neg); }
+.tag { font-size:.72rem; padding:1px 6px; border-radius:4px; border:1px solid var(--line); color:var(--muted); }
+.tag.agent { color:var(--accent); border-color:var(--accent); }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+.journal { white-space:pre-wrap; font-size:.9rem; padding:8px 0; }
+details summary { cursor:pointer; color:var(--accent); }
+.pending { padding-left:1.2em; font-size:.9rem; }
+.chart-wrap { position:relative; height:320px; }
+.note { font-size:.82rem; color:var(--muted); }
+</style></head>
+<body><main>
+<h1>日本株AIエージェント対決</h1>
+<p class="muted">更新 2026-11-28 22:51（日本時間） ／ 記録 1 営業日 ／ 各口座の初期資金 500,000 円</p>
+
+<section class="card">
+<h2 style="margin-top:0">ランキング</h2>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>口座</th><th>リターン</th><th>対TOPIX</th><th>総資産(円)</th><th>最大下落</th><th>シャープ</th><th>勝率</th><th>取引数</th></tr></thead>
+<tbody><tr><td class="rank">1</td><td><a href="#momentum">モメンタム型</a> <span class="tag agent">AI</span></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="">+0.00%</span></td><td class="n">500,000</td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr><tr><td class="rank">2</td><td><a href="#nikkei">日経225連動ETF（1321）を保有</a> <span class="tag benchmark">指数</span></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="">+0.00%</span></td><td class="n">500,000</td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr><tr><td class="rank">3</td><td><a href="#random">ランダム売買（対照群）</a> <span class="tag random">対照</span></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="">+0.00%</span></td><td class="n">500,000</td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr><tr><td class="rank">4</td><td><a href="#topix">TOPIX連動ETF（1306）を保有</a> <span class="tag benchmark">指数</span></td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">500,000</td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr><tr><td class="rank">5</td><td><a href="#value">バリュー型</a> <span class="tag agent">AI</span></td><td class="n"><span class="">+0.00%</span></td><td class="n"><span class="">+0.00%</span></td><td class="n">500,000</td><td class="n"><span class="">+0.00%</span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr></tbody></table></div>
+<p class="note">リターンは手数料・税引後。対TOPIX＝TOPIX連動ETFを保有し続けた場合との差。シャープ＝リスクあたりのリターン（年率換算、5営業日以上で表示）。勝率＝売却した取引のうち利益が出た割合。</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">資産の推移（運用開始からの騰落率）</h2>
+<div class="chart-wrap"><canvas id="chart"></canvas></div>
+</section>
+
+<h2>口座の詳細</h2>
+
+<section class="card" id="momentum">
+  <h3><span class="dot" style="background:#d9480f"></span>モメンタム型</h3>
+  <p class="muted">運用開始 2026-11-27 ／ 現金 500,000 円 ／ 総資産 500,000 円（<span class="">+0.00%</span>）</p>
+  <h4>保有銘柄</h4>
+  <div class="scroll"><table><thead><tr><th>銘柄</th><th>株数</th><th>取得単価</th><th>現在値</th><th>評価額</th><th>損益</th><th>損切り/利確</th></tr></thead>
+  <tbody><tr><td colspan="7" class="muted">保有なし</td></tr></tbody></table></div>
+  
+  <h4>投資日誌</h4><p class=muted>まだありません</p>
+  <h4>取引履歴（直近30件）</h4>
+  <div class="scroll"><table><thead><tr><th>日付</th><th>種別</th><th>売買</th><th>銘柄</th><th>株数</th><th>価格</th><th>実現損益</th><th>理由</th></tr></thead>
+  <tbody><tr><td colspan="8" class="muted">まだありません</td></tr></tbody></table></div>
+</section>
+<section class="card" id="nikkei">
+  <h3><span class="dot" style="background:#868e96"></span>日経225連動ETF（1321）を保有</h3>
+  <p class="muted">運用開始 2026-11-27 ／ 現金 500,000 円 ／ 総資産 500,000 円（<span class="">+0.00%</span>）</p>
+  <h4>保有銘柄</h4>
+  <div class="scroll"><table><thead><tr><th>銘柄</th><th>株数</th><th>取得単価</th><th>現在値</th><th>評価額</th><th>損益</th><th>損切り/利確</th></tr></thead>
+  <tbody><tr><td colspan="7" class="muted">保有なし</td></tr></tbody></table></div>
+  <h4>約定待ちの注文</h4><ul class="pending"><li>買い 1321 日経225連動型上場投信 801株 — ベンチマーク：買って持ち続ける</li></ul>
+  
+  <h4>取引履歴（直近30件）</h4>
+  <div class="scroll"><table><thead><tr><th>日付</th><th>種別</th><th>売買</th><th>銘柄</th><th>株数</th><th>価格</th><th>実現損益</th><th>理由</th></tr></thead>
+  <tbody><tr><td colspan="8" class="muted">まだありません</td></tr></tbody></table></div>
+</section>
+<section class="card" id="random">
+  <h3><span class="dot" style="background:#adb5bd"></span>ランダム売買（対照群）</h3>
+  <p class="muted">運用開始 2026-11-27 ／ 現金 500,000 円 ／ 総資産 500,000 円（<span class="">+0.00%</span>）</p>
+  <h4>保有銘柄</h4>
+  <div class="scroll"><table><thead><tr><th>銘柄</th><th>株数</th><th>取得単価</th><th>現在値</th><th>評価額</th><th>損益</th><th>損切り/利確</th></tr></thead>
+  <tbody><tr><td colspan="7" class="muted">保有なし</td></tr></tbody></table></div>
+  <h4>約定待ちの注文</h4><ul class="pending"><li>買い 7735 ＳＣＲＥＥＮホールディングス 12株 — ランダムに選択</li><li>買い 3861 王子ホールディングス 116株 — ランダムに選択</li><li>買い 2503 キリンホールディングス 31株 — ランダムに選択</li><li>買い 3382 セブン＆アイ・ホールディングス 44株 — ランダムに選択</li><li>買い 4021 日産化学 14株 — ランダムに選択</li></ul>
+  
+  <h4>取引履歴（直近30件）</h4>
+  <div class="scroll"><table><thead><tr><th>日付</th><th>種別</th><th>売買</th><th>銘柄</th><th>株数</th><th>価格</th><th>実現損益</th><th>理由</th></tr></thead>
+  <tbody><tr><td colspan="8" class="muted">まだありません</td></tr></tbody></table></div>
+</section>
+<section class="card" id="topix">
+  <h3><span class="dot" style="background:#495057"></span>TOPIX連動ETF（1306）を保有</h3>
+  <p class="muted">運用開始 2026-11-27 ／ 現金 500,000 円 ／ 総資産 500,000 円（<span class="">+0.00%</span>）</p>
+  <h4>保有銘柄</h4>
+  <div class="scroll"><table><thead><tr><th>銘柄</th><th>株数</th><th>取得単価</th><th>現在値</th><th>評価額</th><th>損益</th><th>損切り/利確</th></tr></thead>
+  <tbody><tr><td colspan="7" class="muted">保有なし</td></tr></tbody></table></div>
+  <h4>約定待ちの注文</h4><ul class="pending"><li>買い 1306 TOPIX連動型上場投信 1,220株 — ベンチマーク：買って持ち続ける</li></ul>
+  
+  <h4>取引履歴（直近30件）</h4>
+  <div class="scroll"><table><thead><tr><th>日付</th><th>種別</th><th>売買</th><th>銘柄</th><th>株数</th><th>価格</th><th>実現損益</th><th>理由</th></tr></thead>
+  <tbody><tr><td colspan="8" class="muted">まだありません</td></tr></tbody></table></div>
+</section>
+<section class="card" id="value">
+  <h3><span class="dot" style="background:#1971c2"></span>バリュー型</h3>
+  <p class="muted">運用開始 2026-11-27 ／ 現金 500,000 円 ／ 総資産 500,000 円（<span class="">+0.00%</span>）</p>
+  <h4>保有銘柄</h4>
+  <div class="scroll"><table><thead><tr><th>銘柄</th><th>株数</th><th>取得単価</th><th>現在値</th><th>評価額</th><th>損益</th><th>損切り/利確</th></tr></thead>
+  <tbody><tr><td colspan="7" class="muted">保有なし</td></tr></tbody></table></div>
+  
+  <h4>投資日誌</h4><p class=muted>まだありません</p>
+  <h4>取引履歴（直近30件）</h4>
+  <div class="scroll"><table><thead><tr><th>日付</th><th>種別</th><th>売買</th><th>銘柄</th><th>株数</th><th>価格</th><th>実現損益</th><th>理由</th></tr></thead>
+  <tbody><tr><td colspan="8" class="muted">まだありません</td></tr></tbody></table></div>
+</section>
+
+<section class="card note">
+<p><b>ルール</b>：日経225構成銘柄の現物取引のみ（1株単位）。AIエージェントは週1回（金曜の大引け後）に判断し、注文は翌営業日の始値で約定（スリッページ0.1%）。損切り・利確ラインは毎営業日、高値・安値で判定。手数料0円、売却益・配当に20.315%課税（年内で損益通算）。株価はyfinance（非公式）由来のため欠損・誤差の可能性があります。</p>
+<p>運用期間が短いうちは、成績の差の多くは運によるものです。少なくとも半年程度のデータがたまるまでは、結果を過信しないでください。本ページは投資助言ではありません。</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+(function() {
+  var data = {"labels": ["2026-11-27"], "datasets": [{"label": "モメンタム型", "data": [0.0], "borderColor": "#d9480f", "borderWidth": 3, "borderDash": [], "pointRadius": 0, "spanGaps": true, "tension": 0.15}, {"label": "日経225連動ETF（1321）を保有", "data": [0.0], "borderColor": "#868e96", "borderWidth": 1.5, "borderDash": [6, 4], "pointRadius": 0, "spanGaps": true, "tension": 0.15}, {"label": "ランダム売買（対照群）", "data": [0.0], "borderColor": "#adb5bd", "borderWidth": 1.5, "borderDash": [6, 4], "pointRadius": 0, "spanGaps": true, "tension": 0.15}, {"label": "TOPIX連動ETF（1306）を保有", "data": [0.0], "borderColor": "#495057", "borderWidth": 1.5, "borderDash": [6, 4], "pointRadius": 0, "spanGaps": true, "tension": 0.15}, {"label": "バリュー型", "data": [0.0], "borderColor": "#1971c2", "borderWidth": 3, "borderDash": [], "pointRadius": 0, "spanGaps": true, "tension": 0.15}]};
+  if (typeof Chart === "undefined") return;
+  var css = getComputedStyle(document.documentElement);
+  var fg = css.getPropertyValue("--muted").trim(), line = css.getPropertyValue("--line").trim();
+  new Chart(document.getElementById("chart"), {
+    type: "line", data: data,
+    options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      scales: { x: { ticks: { color: fg, maxTicksLimit: 8 }, grid: { color: line } },
+                 y: { ticks: { color: fg, callback: function(v) { return v + "%"; } }, grid: { color: line } } },
+      plugins: { legend: { labels: { color: fg, boxWidth: 14 } },
+                 tooltip: { callbacks: { label: function(c) { return c.dataset.label + ": " + (c.parsed.y >= 0 ? "+" : "") + c.parsed.y + "%"; } } } } }
+  });
+})();
+</script>
+</body></html>
