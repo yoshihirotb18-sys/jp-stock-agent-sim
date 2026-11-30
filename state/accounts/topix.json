@@ -2,25 +2,23 @@
   "id": "topix",
   "name": "TOPIX連動ETF（1306）を保有",
   "kind": "benchmark",
-  "cash": 500000,
-  "positions": {},
-  "pending": [
-    {
-      "code": "1306",
-      "side": "buy",
+  "cash": 2597.11,
+  "positions": {
+    "1306": {
       "shares": 1220,
-      "reason": "ベンチマーク：買って持ち続ける",
-      "placed": "2026-11-27",
+      "avg_cost": 407.70728778076165,
+      "opened": "2026-11-30",
       "stop_loss": null,
       "take_profit": null
     }
-  ],
+  },
+  "pending": [],
   "tax": {},
   "last_prices": {
-    "1306": 401.3999938964844
+    "1306": 407.8999938964844
   },
   "started": "2026-11-27",
-  "last_date": "2026-11-27",
+  "last_date": "2026-11-30",
   "last_decision_week": "2026-W48",
   "ingested": []
 }
