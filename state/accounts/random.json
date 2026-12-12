@@ -2,151 +2,60 @@
   "id": "random",
   "name": "ランダム売買（対照群）",
   "kind": "random",
-  "cash": 19592.07,
+  "cash": 23040.46,
   "positions": {
-    "7735": {
-      "shares": 12,
-      "avg_cost": 7844.8369999999995,
-      "opened": "2026-11-30",
+    "1801": {
+      "shares": 8,
+      "avg_cost": 11591.579999999998,
+      "opened": "2026-12-10",
       "stop_loss": null,
       "take_profit": null
     },
-    "3861": {
-      "shares": 116,
-      "avg_cost": 848.8479999999998,
-      "opened": "2026-11-30",
+    "4062": {
+      "shares": 16,
+      "avg_cost": 6146.139999999999,
+      "opened": "2026-12-10",
       "stop_loss": null,
       "take_profit": null
     },
-    "2503": {
-      "shares": 31,
-      "avg_cost": 3137.1339999999996,
-      "opened": "2026-11-30",
+    "6645": {
+      "shares": 19,
+      "avg_cost": 5121.115999999999,
+      "opened": "2026-12-10",
       "stop_loss": null,
       "take_profit": null
     },
-    "3382": {
-      "shares": 44,
-      "avg_cost": 2191.6895,
-      "opened": "2026-11-30",
+    "5233": {
+      "shares": 24,
+      "avg_cost": 3953.9499999999994,
+      "opened": "2026-12-10",
       "stop_loss": null,
       "take_profit": null
     },
-    "4021": {
-      "shares": 14,
-      "avg_cost": 6722.715999999999,
-      "opened": "2026-11-30",
+    "2914": {
+      "shares": 15,
+      "avg_cost": 6094.088,
+      "opened": "2026-12-10",
       "stop_loss": null,
       "take_profit": null
     }
   },
-  "pending": [
-    {
-      "code": "7735",
-      "side": "sell",
-      "shares": 12,
-      "reason": "ランダム：毎週入れ替え",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "3861",
-      "side": "sell",
-      "shares": 116,
-      "reason": "ランダム：毎週入れ替え",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "2503",
-      "side": "sell",
-      "shares": 31,
-      "reason": "ランダム：毎週入れ替え",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "3382",
-      "side": "sell",
-      "shares": 44,
-      "reason": "ランダム：毎週入れ替え",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "4021",
-      "side": "sell",
-      "shares": 14,
-      "reason": "ランダム：毎週入れ替え",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "1801",
-      "side": "buy",
-      "shares": 8,
-      "reason": "ランダムに選択",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "4062",
-      "side": "buy",
-      "shares": 16,
-      "reason": "ランダムに選択",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "6645",
-      "side": "buy",
-      "shares": 19,
-      "reason": "ランダムに選択",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "5233",
-      "side": "buy",
-      "shares": 24,
-      "reason": "ランダムに選択",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
-    },
-    {
-      "code": "2914",
-      "side": "buy",
-      "shares": 15,
-      "reason": "ランダムに選択",
-      "placed": "2026-12-09",
-      "stop_loss": null,
-      "take_profit": null
+  "pending": [],
+  "tax": {
+    "2026": {
+      "taxable": -2281.331785400369,
+      "withheld": 0
     }
-  ],
-  "tax": {},
+  },
   "last_prices": {
-    "7735": 7533.0,
-    "3861": 846.5999755859375,
-    "2503": 3164.0,
-    "3382": 2210.0,
-    "4021": 6570.0,
-    "1801": 11280.0,
-    "4062": 5728.0,
-    "6645": 5016.0,
-    "5233": 3880.0,
-    "2914": 6127.0
+    "1801": 11435.0,
+    "4062": 5379.0,
+    "6645": 4784.0,
+    "5233": 3859.0,
+    "2914": 6085.0
   },
   "started": "2026-11-27",
-  "last_date": "2026-12-09",
+  "last_date": "2026-12-11",
   "last_decision_week": "2026-W50",
   "ingested": []
 }
